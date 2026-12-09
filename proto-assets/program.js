@@ -14,11 +14,13 @@ const lessonVideos = new Map([
   ['Раскрась по фигурам', 'painting.mp4'],
 ]);
 
-function itemMarkup(title, group) {
-  const video = title === 'Запоминаем изображения' && (group === 'Весна' || group === 'Весна · Память')
+function videoFor(title, group) {
+  return title === 'Запоминаем изображения' && (group === 'Весна' || group === 'Весна · Память')
     ? 'vesna.mp4'
     : lessonVideos.get(title);
+}
 
+function itemMarkup(title, group, video) {
   return `<div class="card-row">
     <button class="item" type="button" data-group="${group}" aria-pressed="false">
       <span class="radio" aria-hidden="true"></span>
@@ -26,6 +28,26 @@ function itemMarkup(title, group) {
     </button>
     ${video ? `<button class="play" type="button" data-video="${video}" aria-label="Посмотреть видео «${title}»"></button>` : ''}
   </div>`;
+}
+
+function videosFirst(items, hasVideo) {
+  return [...items].sort((a, b) => Number(Boolean(hasVideo(b))) - Number(Boolean(hasVideo(a))));
+}
+
+function prepareTopics(topics, theme) {
+  return topics.map(([name, titles]) => {
+    const group = theme ? `${theme} · ${name}` : name;
+    const cards = titles.map(title => ({ title, video: videoFor(title, group) }));
+    return { name, group, cards, hasVideo: cards.some(card => card.video) };
+  });
+}
+
+function topicsMarkup(topics, classes) {
+  return videosFirst(topics, topic => topic.hasVideo).map(({ name, group, cards }) => {
+    const content = videosFirst(cards, card => card.video)
+      .map(({ title, video }) => itemMarkup(title, group, video)).join('');
+    return rowMarkup(name, content, classes);
+  }).join('');
 }
 
 function rowMarkup(name, content, classes = 'row') {

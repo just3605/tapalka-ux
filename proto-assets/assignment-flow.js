@@ -121,20 +121,16 @@ function updateSelection() {
 
 function drawRows() {
   if (activeProgram === 'thinking' && thinkingTab === 'themes') {
-    rows.innerHTML = thinkingThemes.map(theme => {
-      const sections = skills.map(([name]) => {
-        const card = theme === 'Весна' && name === 'Память'
-          ? itemMarkup('Запоминаем изображения', 'Весна · Память')
-          : '';
-        return rowMarkup(name, card, 'row nested');
-      }).join('');
-      return rowMarkup(theme, sections, 'row theme');
-    }).join('');
+    const themes = thinkingThemes.map(theme => {
+      const sections = skills.map(([name]) => [
+        name, theme === 'Весна' && name === 'Память' ? ['Запоминаем изображения'] : [],
+      ]);
+      return { theme, topics: prepareTopics(sections, theme) };
+    });
+    rows.innerHTML = videosFirst(themes, entry => entry.topics.some(topic => topic.hasVideo))
+      .map(({ theme, topics }) => rowMarkup(theme, topicsMarkup(topics, 'row nested'), 'row theme')).join('');
   } else {
-    const topics = programs.get(activeProgram).topics || skills;
-    rows.innerHTML = topics.map(([name, cards]) => {
-      return rowMarkup(name, cards.map(card => itemMarkup(card, name)).join(''));
-    }).join('');
+    rows.innerHTML = topicsMarkup(prepareTopics(programs.get(activeProgram).topics || skills));
   }
   syncCardButtons();
 }
@@ -229,8 +225,11 @@ function selectCard(button) {
 function showVideo(filename) {
   videoError.hidden = true;
   videoDialog.showModal();
-  videoPlayer.muted = true;
+  videoPlayer.muted = false;
   videoPlayer.src = `proto-assets/video/${filename}`;
+  videoPlayer.play().catch(error => {
+    if (videoDialog.open && error.name === 'NotSupportedError') videoError.hidden = false;
+  });
 }
 
 videoDialog.onclick = event => {
