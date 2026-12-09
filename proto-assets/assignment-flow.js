@@ -225,8 +225,10 @@ function selectCard(button) {
 function showVideo(filename) {
   videoError.hidden = true;
   videoDialog.showModal();
-  videoPlayer.muted = false;
   videoPlayer.src = `proto-assets/video/${filename}`;
+  videoPlayer.defaultMuted = false;
+  videoPlayer.muted = false;
+  if (videoPlayer.volume === 0) videoPlayer.volume = 1;
   videoPlayer.play().catch(error => {
     if (videoDialog.open && error.name === 'NotSupportedError') videoError.hidden = false;
   });
