@@ -15,7 +15,7 @@ const lessonVideos = new Map([
 ]);
 
 function itemMarkup(title, group) {
-  const video = group === 'Весна · Память' && title === 'Запоминаем изображения'
+  const video = title === 'Запоминаем изображения' && (group === 'Весна' || group === 'Весна · Память')
     ? 'vesna.mp4'
     : lessonVideos.get(title);
 
@@ -29,6 +29,10 @@ function itemMarkup(title, group) {
 }
 
 function rowMarkup(name, content, classes = 'row') {
+  if (!content) {
+    return `<div class="${classes}"><div class="rowhead empty-rowhead"><span>${name}</span></div></div>`;
+  }
+
   return `<div class="${classes}">
     <button class="rowhead" type="button" aria-expanded="false">
       <span class="arrow" aria-hidden="true"></span><span>${name}</span>
@@ -58,10 +62,3 @@ function bindRows(rows, onSelect, onPlay) {
   };
 }
 
-function themeMarkup(theme) {
-  const content = skills.map(([skill, cards]) => {
-    const items = cards.map(card => itemMarkup(card, `${theme} · ${skill}`)).join('');
-    return rowMarkup(skill, items, 'row nested');
-  }).join('');
-  return rowMarkup(theme, content, 'row theme');
-}

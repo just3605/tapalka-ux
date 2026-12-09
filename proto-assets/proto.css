@@ -315,7 +315,8 @@ a.primary-action:hover, button.primary-action:not(:disabled):hover { background:
   line-height: 30px;
 }
 
-.rowhead:hover, .rowhead:focus-visible { background: var(--lavender); }
+button.rowhead:hover, button.rowhead:focus-visible { background: var(--lavender); }
+.empty-rowhead > span { margin-inline-start: 32px; }
 .rowhead > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 
 .arrow {

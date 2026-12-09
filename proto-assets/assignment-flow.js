@@ -11,7 +11,7 @@ const programs = new Map([
   ['around', {
     title: 'Изучаем мир вокруг',
     topics: [
-      ['Весна', ['Первые признаки весны', 'Кто возвращается из тёплых краёв?', 'Собираемся на весеннюю прогулку']],
+      ['Весна', ['Запоминаем изображения', 'Первые признаки весны', 'Кто возвращается из тёплых краёв?', 'Собираемся на весеннюю прогулку']],
       ['Вода', ['Лёд, вода и пар', 'Что плавает, а что тонет?', 'Путешествие капли']],
       ['Космос', ['Планеты Солнечной системы', 'Собираем ракету', 'Почему меняются день и ночь?']],
       ['День Победы', ['Открытка к 9 Мая', 'Цветы у памятника', 'Семейный альбом']],
@@ -22,7 +22,7 @@ const programs = new Map([
   }],
 ]);
 
-const themes = ['Весна', 'Вода', 'Космос', 'День Победы'];
+const thinkingThemes = ['Весна', 'Вода', 'Космос', 'День Победы'];
 const byId = id => document.getElementById(id);
 const screens = [...document.querySelectorAll('[data-screen]')];
 const subjectButtons = [...document.querySelectorAll('[data-subject]')];
@@ -121,7 +121,15 @@ function updateSelection() {
 
 function drawRows() {
   if (activeProgram === 'thinking' && thinkingTab === 'themes') {
-    rows.innerHTML = themes.map(themeMarkup).join('');
+    rows.innerHTML = thinkingThemes.map(theme => {
+      const sections = skills.map(([name]) => {
+        const card = theme === 'Весна' && name === 'Память'
+          ? itemMarkup('Запоминаем изображения', 'Весна · Память')
+          : '';
+        return rowMarkup(name, card, 'row nested');
+      }).join('');
+      return rowMarkup(theme, sections, 'row theme');
+    }).join('');
   } else {
     const topics = programs.get(activeProgram).topics || skills;
     rows.innerHTML = topics.map(([name, cards]) => {
