@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои задания</title>
+  <link rel="stylesheet" href="proto-assets/proto.css">
+</head>
+<body>
+  <main>
+    <section class="content" id="step_1" data-screen aria-labelledby="dashboard-heading">
+      <div class="dashboard-title">
+        <button class="back" type="button" aria-label="Назад" disabled>
+          <img src="proto-assets/back.svg" width="28" height="28" alt="">
+        </button>
+        <h1 id="dashboard-heading" tabindex="-1">Мои задания</h1>
+      </div>
+      <div class="task-tiles">
+        <section class="task-tile cards-tile">
+          <div>
+            <h2>Карточки</h2>
+            <p>0–11 классы</p>
+          </div>
+          <div class="cards-actions">
+            <a class="primary-action" href="#step_2">Выдать задание</a>
+          </div>
+        </section>
+        <div class="task-stack">
+          <section class="task-tile new-tile">
+            <h2>Проверочные</h2>
+            <p>Готовые работы, разные варианты работ, 1–4 классы</p>
+          </section>
+          <section class="task-tile">
+            <h2>ВПР</h2>
+            <p>Курс-тренажёр и демоверсии 2–4 классы</p>
+          </section>
+          <section class="task-tile">
+            <h2>Функциональная грамотность</h2>
+            <p>Тренажёр и диагностика</p>
+          </section>
+        </div>
+        <div class="task-stack">
+          <section class="task-tile">
+            <h2>Тестовые упражнения</h2>
+            <p>5–11 классы</p>
+          </section>
+          <section class="task-tile knowledge-tile">
+            <h2>Срез знаний</h2>
+            <p>Математика <img src="proto-assets/knowledge-next.svg" width="16" height="16" alt=""></p>
+            <p>Русский язык <img src="proto-assets/knowledge-next.svg" width="16" height="16" alt=""></p>
+          </section>
+        </div>
+      </div>
+      <button class="dashboard-help" id="dashboard-help" type="button">
+        <img src="proto-assets/dashboard-help.svg" width="20" height="20" alt="">Помощь
+      </button>
+    </section>
+
+    <section class="content" id="step_2" data-screen aria-labelledby="subject-heading" hidden>
+      <nav class="crumbrow" aria-label="Этапы выдачи задания">
+        <a class="back" href="#step_1" aria-label="Назад к моим заданиям"><img src="proto-assets/back.svg" width="28" height="28" alt=""></a>
+        <b aria-current="step">Класс и предмет</b>
+        <img src="proto-assets/next.svg" width="24" height="24" alt="">
+        <span class="other-step">Карточки</span>
+        <img src="proto-assets/previous.svg" width="24" height="24" alt="">
+        <span class="other-step">Подтверждение</span>
+      </nav>
+      <div class="subject-panel">
+        <h1 class="title" id="subject-heading" tabindex="-1">По какому предмету задание?</h1>
+        <div class="tabs" role="group" aria-label="Предметы">
+          <button class="tab" type="button" data-subject="Math" aria-pressed="false" aria-controls="subject-options" disabled>Математика</button>
+          <button class="tab" type="button" data-subject="Math" aria-pressed="false" aria-controls="subject-options" disabled>Русский язык</button>
+          <button class="tab" type="button" data-subject="Math" aria-pressed="false" aria-controls="subject-options" disabled>Литературное чтение</button>
+          <button class="tab" type="button" data-subject="world" aria-pressed="false" aria-controls="subject-options">Окружающий мир</button>
+          <button class="tab" type="button" data-subject="Math" aria-pressed="false" aria-controls="subject-options" disabled>ИЗО</button>
+          <button class="tab" type="button" data-subject="thinking" aria-pressed="false">Развивающие задания</button>
+        </div>
+      </div>
+      <section class="subject-panel subject-options" id="subject-options" aria-label="Направления по окружающему миру" hidden>
+        <div class="program-options">
+          <button class="program-option" type="button" data-program="clothing" aria-pressed="false">
+            <strong>Одеваемся по ситуации</strong>
+            <span>Времена года, профессии, национальные костюмы</span>
+          </button>
+          <button class="program-option" type="button" data-program="around" aria-pressed="false">
+            <strong>Изучаем мир вокруг</strong>
+            <span>Бытовые ситуации, научное представление о мире, правила поведения</span>
+          </button>
+        </div>
+      </section>
+      <button class="primary-action subject-continue" id="open-program" type="button" disabled>Выбрать задания</button>
+    </section>
+
+    <section class="content" id="step_3" data-screen aria-labelledby="title" hidden>
+      <nav class="crumbrow" aria-label="Этапы выдачи задания">
+        <a class="back" href="#step_2" aria-label="Назад к выбору предмета"><img src="proto-assets/back.svg" width="28" height="28" alt=""></a>
+        <span class="other-step">Класс и предмет</span>
+        <img src="proto-assets/previous.svg" width="24" height="24" alt="">
+        <b aria-current="step">Карточки</b>
+        <img src="proto-assets/next.svg" width="24" height="24" alt="">
+        <span class="other-step">Подтверждение</span>
+      </nav>
+      <div class="program-intro" id="program-intro">
+        <p class="program-subject">Окружающий мир</p>
+        <h1 class="title" id="title" tabindex="-1">Развивающие задания</h1>
+        <p class="program-description">Игровые задания на развитие памяти, внимания, логики и саморегуляции</p>
+      </div>
+      <div class="tabs" id="program-tabs" role="group" aria-label="Виды заданий">
+        <button class="tab active" type="button" data-kind="skills" aria-pressed="true">Навыки</button>
+        <button class="tab" type="button" data-kind="themes" aria-pressed="false">Темы недели</button>
+      </div>
+      <h2 class="weekly-title" id="weekly-heading" hidden>Темы недели</h2>
+
+      <div class="columns" id="program-columns">
+        <div class="rows" id="rows"></div>
+        <aside class="aside" id="program-guide">
+          <h2>Ознакомьтесь с программой и соберите задание</h2>
+          <p>Поставьте галочку напротив карточки или урока, чтобы добавить их в задание</p>
+          <div class="tip">
+            <img src="proto-assets/bulb.svg" width="20" height="20" alt="">
+            <div>Выдайте две или более карточек — и ученики получат <strong>+15 баллов</strong> в марафоне</div>
+          </div>
+        </aside>
+        <aside class="aside selected-aside" id="selection" aria-labelledby="selected-count" hidden>
+          <div class="selection-actions">
+            <button class="primary-action" id="confirm-cards" type="button">Подтвердить</button>
+            <button class="reset-action" id="reset-cards" type="button">Сбросить</button>
+          </div>
+          <div class="selection-content">
+            <h2 id="selected-count" aria-live="polite"></h2>
+            <div id="selected-groups"></div>
+          </div>
+        </aside>
+      </div>
+
+      <button class="help" id="help" type="button"><span aria-hidden="true">ⓘ</span> Помощь</button>
+    </section>
+
+    <section class="content" id="step_4" data-screen aria-labelledby="confirmation-heading" hidden>
+      <nav class="crumbrow" aria-label="Этапы выдачи задания">
+        <a class="back" id="edit-cards" href="#step_3" aria-label="Назад к карточкам"><img src="proto-assets/back.svg" width="28" height="28" alt=""></a>
+        <span class="other-step">Класс и предмет</span>
+        <img src="proto-assets/previous.svg" width="24" height="24" alt="">
+        <span class="other-step">Карточки</span>
+        <img src="proto-assets/previous.svg" width="24" height="24" alt="">
+        <b aria-current="step">Подтверждение</b>
+      </nav>
+      <h1 class="title" id="confirmation-heading" tabindex="-1">Подтверждение</h1>
+      <section class="confirmation-summary" aria-labelledby="confirmation-program">
+        <h2 id="confirmation-program"></h2>
+        <div id="confirmation-cards"></div>
+      </section>
+    </section>
+  </main>
+  <dialog class="lesson-video" id="lesson-video" aria-label="Видео урока">
+    <div class="lesson-video-content">
+      <button class="close-lesson-video" id="close-lesson-video" type="button" aria-label="Закрыть видео" autofocus></button>
+      <video id="lesson-video-player" controls autoplay muted playsinline preload="none"></video>
+      <p class="lesson-video-error" id="lesson-video-error" role="status" hidden>Не удалось загрузить видео.</p>
+    </div>
+  </dialog>
+  <div class="helper" id="helper" role="status"></div>
+  <script src="proto-assets/program.js"></script>
+  <script src="proto-assets/assignment-flow.js"></script>
+</body>
+</html>

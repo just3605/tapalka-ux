@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выбор предмета</title>
+</head>
+<body>
+  <a href="proto.html#step_2">Открыть выбор предмета</a>
+  <script>
+    const route = window.location.hash;
+    const destinations = {
+      '#world': '#step_2/world',
+      '#clothing': '#step_3/clothing',
+      '#around': '#step_3/around',
+    };
+    const destination = destinations[route] || '#step_2';
+    window.location.replace('proto.html' + destination);
+  </script>
+</body>
+</html>
