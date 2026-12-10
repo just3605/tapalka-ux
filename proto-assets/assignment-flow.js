@@ -58,6 +58,15 @@ function updateSubject() {
   for (const button of programButtons) markActive(button, button.dataset.program === worldProgram);
 }
 
+function shuffleSubjects() {
+  const shuffled = [...subjectButtons];
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+  }
+  byId('subject-buttons').append(...shuffled);
+}
+
 function cardFrom(button) {
   const group = button.dataset.group;
   const title = button.querySelector('.card-title').textContent;
@@ -177,6 +186,7 @@ function showScreen(moveFocus = false) {
     }
   }
 
+  if (current.id === 'step_2' && current.hidden) shuffleSubjects();
   for (const screen of screens) screen.hidden = screen !== current;
   const currentHeading = current.querySelector('h1');
   document.title = currentHeading.textContent;
@@ -271,4 +281,7 @@ function showHelp(message) {
 byId('dashboard-help').onclick = () => showHelp('Нажмите «Выдать задание», чтобы выбрать предмет.');
 byId('help').onclick = () => showHelp('Раскройте раздел и выберите карточки, которые хотите добавить в задание.');
 window.addEventListener('hashchange', () => showScreen(true));
+window.addEventListener('pageshow', event => {
+  if (event.persisted && !byId('step_2').hidden) shuffleSubjects();
+});
 showScreen();
